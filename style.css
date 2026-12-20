@@ -9,20 +9,29 @@
    出典：考え方は Damir Sokolovsky 氏「unslop」（CC-BY-4.0）と
    Jakub Krehel 氏「better-ui」（MIT）を作り直したカスタムスキルによる。 */
 :root{
+  /* color-scheme を宣言しないと、Android Chrome などが独自の強制ダーク化を
+     上からかけて配色が潰れるため、ライト／ダーク両対応を明示する。 */
+  color-scheme:light dark;
   --bg:#f6f1e7; --paper:#fffdf7; --ink:#28231a; --mut:#6e675a;
   --line:#e2d9c4; --line-soft:#efe8d6;
   --accent:#b23a2e; --accent-soft:#f7e8e4;
   --navy:#1e3a5f; --navy-deep:#152a47; --gold:#8a6d1b;
   --chip:#ece4d2; --shadow:0 1px 2px rgba(40,35,26,.07),0 6px 16px rgba(40,35,26,.07);
   --radius:12px;
+  /* 紺は文字色（リンク）と背景色で別変数にする。
+     ダークでは文字用の紺は明るい青だが、背景に使うと白文字が読めないため。 */
+  --thead-bg:#1e3a5f; --thead-ink:#ffffff;
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#191611; --paper:#221e17; --ink:#f0e9d8; --mut:#a89e88;
-    --line:#3a332a; --line-soft:#2c271e;
-    --accent:#e0786a; --accent-soft:#3a241f;
-    --navy:#9db9ea; --navy-deep:#0f1c30; --gold:#d8b64a;
-    --chip:#2c271e; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35);
+    /* ダークは従来より一段明るくし、ラベル類のコントラストを上げる。
+       --mut は #a89e88 だとカードのラベルが沈むため #c9bfa9 にした。 */
+    --bg:#1b1712; --paper:#262119; --ink:#f5efe2; --mut:#c9bfa9;
+    --line:#453d2f; --line-soft:#2e2820;
+    --accent:#ef8a76; --accent-soft:#3a241f;
+    --navy:#a9c2f0; --navy-deep:#0f1c30; --gold:#e0c06a;
+    --chip:#332c21; --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.4);
+    --thead-bg:#2b3f5e; --thead-ink:#f2ede1;
   }
 }
 *{box-sizing:border-box}
@@ -128,7 +137,7 @@ td{overflow-wrap:break-word}
   display:inline-block; background:var(--chip); color:var(--ink);
   font-size:.75rem; font-weight:600; padding:2px 8px; border-radius:8px; line-height:1.8;
 }
-.chip--area{background:var(--navy); color:#fff}
+.chip--area{background:var(--thead-bg); color:var(--thead-ink)}
 .chip--type{background:var(--accent); color:#fff}
 .chip--genre{background:var(--chip); color:var(--ink)}
 
@@ -158,13 +167,17 @@ td{overflow-wrap:break-word}
 figure{margin:20px 0}
 figure img{width:100%; display:block; border-radius:var(--radius); box-shadow:var(--shadow), inset 0 0 0 1px oklch(0 0 0 / .1)}
 figcaption{font-size:.78rem; color:var(--mut); margin-top:8px; line-height:1.6}
+/* 早見表：見出しは表の外の h2.table-title に置く。
+   旧版は <caption> を使っていたが、モバイルで表を display:block 化すると
+   caption が幅を失い「早見表：川越市の百名店7店（2026年選出）」が
+   1文字ずつ縦に折り返されて読めなくなった（2026-12-20の実機スクショで確認）。
+   表の外の見出しなら通常の折り返しで読める。 */
+.table-title{margin:32px 0 0}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.table-scroll table{width:100%; min-width:520px}
 table{width:100%; border-collapse:collapse; margin:16px 0; font-size:.93rem; background:var(--paper); border-radius:8px; overflow:hidden}
-caption{
-  text-align:left; font-weight:600; padding:0 0 8px; font-size:1rem;
-  font-family:"Shippori Mincho B1",serif;
-}
 th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top}
-thead th{background:var(--navy); color:#fff; font-weight:600}
+thead th{background:var(--thead-bg); color:var(--thead-ink); font-weight:600}
 tbody tr:nth-child(even){background:var(--line-soft)}
 .article h2{
   font-size:1.3rem; margin:32px 0 8px; padding-bottom:8px;
@@ -207,10 +220,18 @@ tbody tr:nth-child(even){background:var(--line-soft)}
   .wrap{padding:20px 16px 56px}
   .news-card .date-badge{width:68px}
   .news-card .date-badge .d{font-size:1.2rem}
+  /* モバイルの表はカード型（参考サイトも表を使わず一覧・カード型）。
+     横スクロール表ではなく、1行＝1カードにしてラベル＋値で読ませる。 */
+  .table-scroll{overflow:visible}
+  .table-scroll table{min-width:0}
   table,thead,tbody,tr,th,td{display:block}
   thead{position:absolute; left:-9999px}
-  tbody tr{border:1px solid var(--line); border-radius:8px; margin-bottom:12px; padding:8px 4px; background:var(--paper)}
+  tbody tr{border:1px solid var(--line); border-radius:8px; margin-bottom:12px; padding:8px 4px; background:var(--paper); box-shadow:var(--shadow)}
   tbody tr:nth-child(even){background:var(--paper)}
   th,td{border:none; padding:4px 12px}
-  td::before{content:attr(data-l); display:block; font-size:.72rem; font-weight:600; color:var(--mut)}
+  td::before{content:attr(data-l); display:block; font-size:.72rem; font-weight:600; color:var(--mut); letter-spacing:.05em}
+  /* 1列目（店名）はカードのタイトル扱いにする。ラベルは出さず、
+     朱の縦線＋太字・大きめで見出しにする。 */
+  tbody tr td:first-child{font-size:1.05rem; font-weight:600; padding-top:8px; border-left:3px solid var(--accent); padding-left:9px}
+  tbody tr td:first-child::before{display:none}
 }

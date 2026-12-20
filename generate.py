@@ -30,9 +30,12 @@ def render_table(table):
             for h, c in zip(table["headers"], row)
         )
         rows += f"<tr>{cells}</tr>\n"
+    # 見出しは <caption> にしない。モバイルで表を display:block 化すると
+    # caption が幅を失い1文字ずつ縦に折り返されるため、表の外の見出しにする。
     return (
-        f"<table>\n<caption>{esc(table['caption'])}</caption>\n"
-        f"<thead><tr>{headers}</tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n"
+        f"<h2 class=\"table-title\">{esc(table['caption'])}</h2>\n"
+        f"<div class=\"table-scroll\"><table>\n"
+        f"<thead><tr>{headers}</tr></thead>\n<tbody>\n{rows}</tbody>\n</table></div>\n"
     )
 
 
@@ -144,6 +147,7 @@ def render_index(pages, check_date):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>埼玉ローカルガイド — 埼玉の今と、週末の行き先が分かるサイト</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
