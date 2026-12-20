@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — 埼玉ローカルガイド（パイロット）</title>
+<style>
+:root{--bg:#f2f3f5;--paper:#fff;--ink:#171a1f;--mut:#5b626d;--line:#d8dce2;--red:#c1272d;--navy:#1d3a6e;--chip:#eef1f6;--head:#141a26}
+@media(prefers-color-scheme:dark){:root{--bg:#101318;--paper:#1a1e26;--ink:#eef0f3;--mut:#aab1bc;--line:#2e3440;--red:#ff7a72;--navy:#9db9ea;--chip:#232833;--head:#0b0e14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.75}
+a{color:var(--navy)}
+header{background:var(--head);color:#e8ebf0}
+header .in{max-width:860px;margin:0 auto;padding:20px}
+header p{margin:0;color:#aeb6c4;font-size:.85rem}
+h1{font-size:clamp(1.4rem,4vw,2rem);line-height:1.4;margin:.3em 0;font-weight:900}
+main{max-width:860px;margin:0 auto;padding:22px 20px 64px}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:.75rem;font-weight:900;padding:2px 10px;border-radius:4px}
+.meta{color:var(--mut);font-size:.85rem}
+.conclusion{background:var(--chip);border-radius:6px;padding:14px 18px;margin:16px 0}
+.conclusion p{margin:0}
+figure{margin:18px 0}
+figure img{width:100%;display:block;border-radius:8px}
+figcaption{font-size:.75rem;color:var(--mut);margin-top:6px;line-height:1.55}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem;background:var(--paper)}
+caption{text-align:left;font-weight:900;padding:0 0 8px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+h2{font-size:1.25rem;margin:28px 0 6px}
+.unverified{border-left:4px solid var(--red);background:var(--paper);padding:12px 16px;margin:14px 0;font-size:.93rem}
+.src{font-size:.86rem;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:24px}
+.src ul{margin:.3em 0;padding-left:1.2em}
+footer{color:var(--mut);font-size:.85rem;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{position:absolute;left:-9999px}tr{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;padding:6px 4px}th,td{border:none;padding:5px 10px}td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:900;color:var(--mut)}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p>埼玉ローカルガイド（パイロット）／ {{area}}・{{genre}}</p>
+<h1>{{title}}</h1>
+<p class="meta">{{meta_line}}</p>
+</div></header>
+<main>
+<p><span class="badge">{{type_label}}</span></p>
+<div class="conclusion"><p><strong>結論：</strong>{{conclusion}}</p></div>
+{{photo_block}}
+{{intro_block}}
+{{table_block}}
+{{sections_block}}
+<div class="unverified"><strong>確認状況：</strong>{{verification_note}}</div>
+<div class="src">出典・確認先：
+<ul>
+{{sources_block}}
+</ul>
+確認日：2026年12月20日。営業時間・料金・開催日程は変更される場合があります。お出かけ前に各公式案内で最新情報をご確認ください。</div>
+<footer>
+<p>埼玉ローカルガイド（パイロット）— プログラマティックSEOの小規模試作。公開していません。</p>
+<p><a href="../index.html">パイロット一覧に戻る</a></p>
+</footer>
+</main>
+</body>
+</html>

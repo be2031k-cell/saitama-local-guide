@@ -1,0 +1,36 @@
+写真クレジット記録（2026-12-20取得）
+全写真ともWikimedia Commonsから取得し、表示用に縮小版（1920px幅サムネイル）を使用しています。
+
+1. assets/kawagoe.jpg（ヒーロー・川越カード共通）
+   作品名: Kawagoe Toki no Kane 1.jpg
+   撮影者: Zairon
+   提供元: Wikimedia Commons
+   取得元URL: https://commons.wikimedia.org/wiki/File:Kawagoe_Toki_no_Kane_1.jpg
+   ライセンス: CC BY-SA 4.0
+   ライセンスURL: https://creativecommons.org/licenses/by-sa/4.0/deed.ja
+
+2. assets/railway.jpg（鉄道博物館カード）
+   作品名: 鉄道博物館(大宮).jpg
+   撮影者: Shimogasa
+   提供元: Wikimedia Commons
+   取得元URL: https://commons.wikimedia.org/wiki/File:%E9%89%84%E9%81%93%E5%8D%9A%E7%89%A9%E9%A4%A8(%E5%A4%A7%E5%AE%AE).jpg
+   ライセンス: CC BY-SA 4.0
+   ライセンスURL: https://creativecommons.org/licenses/by-sa/4.0/deed.ja
+
+3. assets/hikawa.jpg（武蔵一宮氷川神社カード）
+   作品名: Hikawa-jinja (Saitama), roumon.jpg
+   撮影者: Saigen Jiro
+   提供元: Wikimedia Commons
+   取得元URL: https://commons.wikimedia.org/wiki/File:Hikawa-jinja_(Saitama),_roumon.jpg
+   ライセンス: CC0 1.0
+   ライセンスURL: https://creativecommons.org/publicdomain/zero/1.0/deed.ja
+
+4. assets/nagatoro.jpg（長瀞カード）
+   作品名: Schist Terraces Tatami Stones 長瀞(ながとろ)岩畳(いわだたみ) (3186192172).jpg
+   撮影者: TANAKA Juuyoh（田中十洋）
+   提供元: Wikimedia Commons
+   取得元URL: https://commons.wikimedia.org/wiki/File:Schist_Terraces_Tatami_Stones_%E9%95%B7%E7%80%9E(%E3%81%AA%E3%81%8C%E3%81%A8%E3%82%8D)%E5%B2%A9%E7%95%B3(%E3%81%84%E3%82%8F%E3%81%A0%E3%81%9F%E3%81%BF)_(3186192172).jpg
+   ライセンス: CC BY 2.0
+   ライセンスURL: https://creativecommons.org/licenses/by/2.0/deed.ja
+
+【公開版の注記】GitHub Pages 公開版では、MCP 経由の push でバイナリ画像を送れないため、各ページの写真は上記 Wikimedia Commons 原本へのリンク（Special:FilePath）で表示しています。撮影者・ライセンスはこの記録のとおりです。
