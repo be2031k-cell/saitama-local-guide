@@ -11,31 +11,74 @@ import html
 import json
 import os
 import sys
+import urllib.parse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+
+MAPS_BASE = "https://www.google.com/maps/search/?api=1&query="
+
+
+def maps_url(query):
+    """Googleマップの検索リンクを作る。住所は断定せず、検索クエリとして渡す。"""
+    return MAPS_BASE + urllib.parse.quote(query, safe="")
+
+
+def find_map_query(maps, row):
+    """行のいずれかのセルに match が含まれれば、その検索クエリを返す。"""
+    joined = " ".join(str(c) for c in row)
+    for m in maps or []:
+        if m["match"] in joined:
+            return m["query"]
+    return None
 
 
 def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def render_table(table):
+def render_table(table, maps=None):
     if not table:
         return ""
-    headers = "".join(f"<th>{esc(h)}</th>" for h in table["headers"])
+    headers = list(table["headers"])
+    has_map = bool(maps)
+    if has_map:
+        headers = headers + ["地図"]
+    headers_html = "".join(f"<th>{esc(h)}</th>" for h in headers)
     rows = ""
     for row in table["rows"]:
         cells = "".join(
             f"<td data-l=\"{esc(h)}\">{esc(c)}</td>"
             for h, c in zip(table["headers"], row)
         )
+        if has_map:
+            query = find_map_query(maps, row)
+            if query:
+                cells += (
+                    f"<td data-l=\"地図\"><a class=\"map-link\" "
+                    f"href=\"{esc(maps_url(query))}\" target=\"_blank\" "
+                    f"rel=\"noopener\">地図で見る</a></td>"
+                )
+            else:
+                cells += "<td data-l=\"地図\">—</td>"
         rows += f"<tr>{cells}</tr>\n"
     # 見出しは <caption> にしない。モバイルで表を display:block 化すると
     # caption が幅を失い1文字ずつ縦に折り返されるため、表の外の見出しにする。
     return (
         f"<h2 class=\"table-title\">{esc(table['caption'])}</h2>\n"
         f"<div class=\"table-scroll\"><table>\n"
-        f"<thead><tr>{headers}</tr></thead>\n<tbody>\n{rows}</tbody>\n</table></div>\n"
+        f"<thead><tr>{headers_html}</tr></thead>\n<tbody>\n{rows}</tbody>\n</table></div>\n"
+    )
+
+
+def render_map_block(page):
+    """記事の主役の場所（ニュース記事の店など）への地図リンク。"""
+    main_map = page.get("main_map")
+    if not main_map:
+        return ""
+    return (
+        f"<p class=\"map-block\"><a class=\"map-link\" "
+        f"href=\"{esc(maps_url(main_map['query']))}\" target=\"_blank\" "
+        f"rel=\"noopener\">{esc(main_map['label'])}</a></p>\n"
     )
 
 
@@ -78,11 +121,14 @@ def render_page(template, page, check_date):
         esc(f"{check_date}確認 ／ {page['area']}・{page['genre']}（{page['type']}）"),
     )
     out = out.replace("{{conclusion}}", esc(page["conclusion"]))
+    out = out.replace("{{map_block}}", render_map_block(page))
     out = out.replace("{{photo_block}}", render_photo(page))
     out = out.replace(
         "{{intro_block}}", f"<p>{esc(page['intro'])}</p>\n" if page.get("intro") else ""
     )
-    out = out.replace("{{table_block}}", render_table(page.get("table")))
+    out = out.replace(
+        "{{table_block}}", render_table(page.get("table"), page.get("maps"))
+    )
     out = out.replace("{{sections_block}}", render_sections(page.get("sections")))
     out = out.replace("{{verification_note}}", esc(page["verification_note"]))
     out = out.replace("{{check_date}}", esc(check_date))
@@ -179,7 +225,7 @@ def render_index(pages, check_date):
 <ul class="cards">
 {guide_items}</ul>
 <footer class="site-footer">
-<p>生成方法・出典・注意点は <a href="README.md">README.md</a> と <a href="generation-log.md">generation-log.md</a> を参照してください。</p>
+<p>出典・確認日は各記事に記載しています。</p>
 </footer>
 </main>
 </body>
