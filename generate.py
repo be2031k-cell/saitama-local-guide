@@ -82,6 +82,7 @@ def render_page(template, page, check_date):
     out = out.replace("{{table_block}}", render_table(page.get("table")))
     out = out.replace("{{sections_block}}", render_sections(page.get("sections")))
     out = out.replace("{{verification_note}}", esc(page["verification_note"]))
+    out = out.replace("{{check_date}}", esc(check_date))
     out = out.replace("{{sources_block}}", render_sources(page.get("sources")))
     if "{{" in out:
         raise ValueError(f"未置換のプレースホルダが残っています: {page['slug']}")
@@ -89,25 +90,35 @@ def render_page(template, page, check_date):
 
 
 def render_index(pages, check_date):
-    items = ""
-    for p in pages:
-        items += (
+    news = [p for p in pages if p["type"] == "ニュース"]
+    guides = [p for p in pages if p["type"] != "ニュース"]
+
+    def item(p):
+        return (
             f"<li><a href=\"pages/{esc(p['slug'])}.html\">{esc(p['title'])}</a>"
             f" — {esc(p['area'])}・{esc(p['genre'])}（{esc(p['type'])}）</li>\n"
         )
+
+    news_items = "".join(item(p) for p in news)
+    guide_items = "".join(item(p) for p in guides)
     return f"""<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>埼玉ローカルガイド（パイロット）— ページ一覧</title>
-<style>body{{font-family:sans-serif;line-height:1.75;max-width:860px;margin:0 auto;padding:24px}}li{{margin:.5em 0}}</style>
+<title>埼玉ローカルガイド — 埼玉の今と、週末の行き先が分かるサイト</title>
+<style>body{{font-family:sans-serif;line-height:1.75;max-width:860px;margin:0 auto;padding:24px}}li{{margin:.5em 0}}h2{{margin-top:2em}}</style>
 </head>
 <body>
-<h1>埼玉ローカルガイド（パイロット）</h1>
-<p>プログラマティックSEOの小規模試作。{esc(check_date)}確認。公開していません。テンプレート1種＋データから生成した全{len(pages)}ページです。</p>
+<h1>埼玉ローカルガイド</h1>
+<p>埼玉の今と、週末の行き先が分かるサイト。{esc(check_date)}確認。ニュースは週1本、まとめは月2本のペースで更新します。</p>
+<h2>今週の新着</h2>
 <ul>
-{items}</ul>
+{news_items}</ul>
+<h2>人気のまとめ</h2>
+<ul>
+{guide_items}</ul>
+<p>カテゴリ：<a href="pages/omiya-open-close.html">開店・閉店</a> ／ <a href="pages/kawagoe-iekei.html">ラーメン</a> ／ <a href="pages/kawagoe-event.html">イベント</a> ／ <a href="pages/kawagoe-free.html">無料・穴場</a></p>
 <p>生成方法・出典・注意点は <a href="README.md">README.md</a> と <a href="generation-log.md">generation-log.md</a> を参照してください。</p>
 </body>
 </html>
