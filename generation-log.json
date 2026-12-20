@@ -1,6 +1,7 @@
 {
   "check_date": "2026-12-20",
   "template": "template.html",
+  "style": "style.css",
   "data": "data.json",
   "generated_pages": [
     {

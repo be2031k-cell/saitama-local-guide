@@ -92,34 +92,92 @@ def render_page(template, page, check_date):
 def render_index(pages, check_date):
     news = [p for p in pages if p["type"] == "ニュース"]
     guides = [p for p in pages if p["type"] != "ニュース"]
+    # check_date は YYYY-MM-DD 形式。日付バッジ用に月・日だけ取り出す。
+    try:
+        _y, m, d = check_date.split("-")
+    except ValueError:
+        m, d = "", ""
 
-    def item(p):
+    def news_card(p):
         return (
-            f"<li><a href=\"pages/{esc(p['slug'])}.html\">{esc(p['title'])}</a>"
-            f" — {esc(p['area'])}・{esc(p['genre'])}（{esc(p['type'])}）</li>\n"
+            f"<li class=\"news-card\">\n"
+            f"<div class=\"date-badge\"><span class=\"d\">{esc(d)}</span>"
+            f"<span class=\"m\">{esc(m)}月</span></div>\n"
+            f"<div class=\"body\">\n"
+            f"<p class=\"chips\"><span class=\"chip chip--area\">{esc(p['area'])}</span>"
+            f"<span class=\"chip chip--genre\">{esc(p['genre'])}</span>"
+            f"<span class=\"chip chip--type\">{esc(p['type_label'])}</span></p>\n"
+            f"<h3><a href=\"pages/{esc(p['slug'])}.html\">{esc(p['title'])}</a></h3>\n"
+            f"<p class=\"meta\">{esc(check_date)}確認</p>\n"
+            f"</div></li>\n"
         )
 
-    news_items = "".join(item(p) for p in news)
-    guide_items = "".join(item(p) for p in guides)
+    def guide_card(p):
+        if p.get("photo"):
+            thumb = (
+                f"<p class=\"thumb\"><img src=\"assets/{esc(p['photo'])}\" "
+                f"alt=\"{esc(p.get('photo_alt', ''))}\" loading=\"lazy\"></p>\n"
+            )
+        else:
+            thumb = (
+                f"<p class=\"thumb thumb--none\">{esc(p['area'])}</p>\n"
+            )
+        excerpt = p["conclusion"][:72]
+        if len(p["conclusion"]) > 72:
+            excerpt += "…"
+        return (
+            f"<li class=\"card\">\n{thumb}"
+            f"<div class=\"body\">\n"
+            f"<p class=\"chips\"><span class=\"chip chip--area\">{esc(p['area'])}</span>"
+            f"<span class=\"chip chip--genre\">{esc(p['genre'])}</span>"
+            f"<span class=\"chip chip--type\">{esc(p['type_label'])}</span></p>\n"
+            f"<h3><a href=\"pages/{esc(p['slug'])}.html\">{esc(p['title'])}</a></h3>\n"
+            f"<p class=\"excerpt\">{esc(excerpt)}</p>\n"
+            f"<p class=\"meta\">{esc(check_date)}確認</p>\n"
+            f"</div></li>\n"
+        )
+
+    news_items = "".join(news_card(p) for p in news)
+    guide_items = "".join(guide_card(p) for p in guides)
     return f"""<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>埼玉ローカルガイド — 埼玉の今と、週末の行き先が分かるサイト</title>
-<style>body{{font-family:sans-serif;line-height:1.75;max-width:860px;margin:0 auto;padding:24px}}li{{margin:.5em 0}}h2{{margin-top:2em}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>埼玉ローカルガイド</h1>
-<p>埼玉の今と、週末の行き先が分かるサイト。{esc(check_date)}確認。ニュースは週1本、まとめは月2本のペースで更新します。</p>
-<h2>今週の新着</h2>
-<ul>
+<header class="site-header"><div class="in">
+<p class="brand"><a href="index.html">埼玉ローカルガイド</a></p>
+<p class="tagline">埼玉の今と、週末の行き先が分かるサイト</p>
+<ul class="nav-chips">
+<li><a href="pages/omiya-open-close.html">開店・閉店</a></li>
+<li><a href="pages/kawagoe-iekei.html">ラーメン</a></li>
+<li><a href="pages/kawagoe-event.html">イベント</a></li>
+<li><a href="pages/kawagoe-free.html">無料・穴場</a></li>
+</ul>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">Saitama Local Guide</p>
+<h1>埼玉の今と、週末の行き先が分かるサイト</h1>
+<p>{esc(check_date)}確認。ニュースは週1本、まとめは月2本のペースで更新します。</p>
+<div class="rule"></div>
+</div>
+<div class="section-head"><h2>今週の新着</h2><span class="note">開店・閉店のニュース</span></div>
+<ul class="news-list">
 {news_items}</ul>
-<h2>人気のまとめ</h2>
-<ul>
+<div class="section-head"><h2>人気のまとめ</h2><span class="note">週末の行き先・選び方</span></div>
+<ul class="cards">
 {guide_items}</ul>
-<p>カテゴリ：<a href="pages/omiya-open-close.html">開店・閉店</a> ／ <a href="pages/kawagoe-iekei.html">ラーメン</a> ／ <a href="pages/kawagoe-event.html">イベント</a> ／ <a href="pages/kawagoe-free.html">無料・穴場</a></p>
+<footer class="site-footer">
 <p>生成方法・出典・注意点は <a href="README.md">README.md</a> と <a href="generation-log.md">generation-log.md</a> を参照してください。</p>
+</footer>
+</main>
 </body>
 </html>
 """
@@ -138,6 +196,7 @@ def main():
     log = {
         "check_date": check_date,
         "template": "template.html",
+        "style": "style.css",
         "data": "data.json",
         "generated_pages": [],
     }
